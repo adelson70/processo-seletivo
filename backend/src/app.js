@@ -7,10 +7,10 @@ const app = express();
 
 // Middleware
 app.use(cors({
-    methods: ['GET'],
-    origin: 'http://localhost:5175'
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    origin: true
 }));
-app.use(express.json({ limit: '0.1kb' }));
+app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Routes

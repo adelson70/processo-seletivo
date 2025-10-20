@@ -2,14 +2,12 @@ const app = require('./src/app');
 const { initDatabase } = require('./src/config/database');
 require('dotenv').config();
 
-const PORT = process.env.PORT
-
-if (!PORT) throw new Error()
+const PORTA = process.env.PORTA
 
 // Inicializar banco de dados
 initDatabase().then(() => {
-  app.listen(PORT, () => {
-    console.log(`Servidor rodando na porta ${PORT}`);
+  app.listen(PORTA, () => {
+    console.log(`Servidor rodando na porta ${PORTA}`);
   });
 }).catch(err => {
   console.error('Erro ao inicializar banco de dados:', err);
